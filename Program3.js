@@ -1,3 +1,4 @@
+
 const {test, expect} = require('@playwright/test');
 
 test('Search and filter products',async({page}) => {
@@ -27,21 +28,23 @@ test('Search and filter products',async({page}) => {
 
     await page.locator('#submit_search').click();
 
+
     console.log('Step 3: Searching for Blue Top');
 
-    await page.waitForTimeout(5000);
+    await expect(page.getByText('Searched Products')).toBeVisible();
 
-    const products = page.locator('.productinfo');
+    const products = page.locator('.features_items .product-image-wrapper');
 
     await expect(products.first()).toBeVisible();
 
-    const productNames = await page.locator('.productinfo p').allInnerTexts();
+    const productNames = await products.locator('.productinfo p').allInnerTexts();
 
     console.log('Search Results:');
 
     for (const name of productNames) {
         console.log(name);
     }
+
 
     await page.waitForTimeout(4000);
     
@@ -53,7 +56,7 @@ test('Search and filter products',async({page}) => {
 
     await page.waitForTimeout(5000);
 
-    await expect(page).toHaveTitle(/Brand/i);
+    await expect(page).toHaveTitle(/Polo Products/i);
 
     const brandProducts = page.locator('.productinfo');
 
