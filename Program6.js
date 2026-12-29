@@ -1,4 +1,3 @@
-
 const { test, expect } = require('@playwright/test');
 const path = require('path');
 const fs = require('fs');
@@ -25,14 +24,14 @@ test('Student Assignment Upload and Material Download', async ({ page }) => {
     console.log('Assignment selected');
 
     // Step 4: Submit Assignment
-    await page.locator('file-submit').click();
+    await page.locator('#file-submit').click();
 
     await page.waitForTimeout(3000);
 
     // Step 5: Verify assignment submission
     await expect(page.locator('h3')).toHaveText('File Uploaded!');
 
-    await expect(page.locator('#uploaded-files')).toHaveText('Assignment.pdf');
+    await expect(page.locator('#uploaded-files')).toHaveText('assignment.txt');
 
     console.log('Assignment submitted successfully');
 
@@ -66,5 +65,14 @@ test('Student Assignment Upload and Material Download', async ({ page }) => {
     await download.saveAs(savedFilePath);
 
     // Step 9: Verify downloaded material
+    expect(fs.existsSync(savedFilePath)).toBeTruthy();
 
-});
+    expect(fs.statSync(savedFilePath).size).toBeGreaterThan(0);
+
+    console.log('Study material downloaded successfully');
+
+    console.log('Downloaded file:', fileName);
+
+    await page.waitForTimeout(5000);
+
+}); 
