@@ -45,13 +45,14 @@ test('Student Assignment Upload and Material Download', async ({ page }) => {
     console.log('Study material page opened');
 
     // Step 7: Download study material
+
     const downloadPromise = page.waitForEvent('download');
 
-    await page.getByText('some-file.txt,', { exact: true }).click();
+    await page.locator('a[href*="some-file.txt"]').click();
 
     const download = await downloadPromise;
 
-    await page.waitForTimeout(3000);
+    console.log('Download started successfully');
 
     // Step 8: Save downloaded material
     const downloadPath = path.join(__dirname, '..', 'downloads');
