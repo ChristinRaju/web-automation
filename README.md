@@ -27,8 +27,8 @@ npx playwright test responsive.spec.js --headed
 npx playwright test upload-download.spec.js --headed
 ```
 
-## Program 7 -
+## Program 7 - Dynamic Dropdown Automation using Playwright.
 
 ```bash
-
+npx playwright test dropdown.spec.js --headed
 ```
