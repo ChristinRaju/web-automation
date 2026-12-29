@@ -17,6 +17,14 @@ npx playwright test saucedemo.spec.js --headed
 
 ## Program 5 -
 
+```bash
+npx playwright test responsive.spec.js --headed
+```
+
 ## Program 6 -
+
+```bash
+npx playwright test upload-download.spec.js --headed
+```
 
 ## Program 7 -
