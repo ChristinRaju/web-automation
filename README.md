@@ -14,3 +14,9 @@ npx playwright test program.spec.js --headed
 ```bash
 npx playwright test saucedemo.spec.js --headed
 ```
+
+## Program 5 -
+
+## Program 6 -
+
+## Program 7 -
