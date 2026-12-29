@@ -26,9 +26,3 @@ npx playwright test upload-download.spec.js --headed
 ```bash
 npx playwright test dropdown.spec.js --headed
 ```
-
-
-
-
-
-### Program 3 – Automation Exercise
